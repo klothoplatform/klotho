@@ -53,7 +53,7 @@ func (cf *ConcurrentMap[K, V]) Compute(k K, computeFunc func(k K, v V) (val V, o
 	if val, ok := computeFunc(k, cf.m[k]); ok {
 		cf.m[k] = val
 	} else {
-		cf.Delete(k)
+		delete(cf.m, k)
 	}
 }
 
